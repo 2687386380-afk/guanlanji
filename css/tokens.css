@@ -1,0 +1,144 @@
+/* ============================================================
+   Guanlan Pop Lab — design tokens
+   Sun Pop (default) + Night Pop, 8px grid, hard-edge pop system
+   ============================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* raw palette */
+  --cream: #FFF8EC;
+  --paper: #FFFDF7;
+  --ink: #141414;
+  --cobalt: #2563EB;
+  --lemon: #FFE135;
+  --coral: #FF4D4F;
+  --mint: #00D2A0;
+  --violet: #8B5CF6;
+  --muted-ink: #5B564C;
+
+  /* semantic */
+  --bg: var(--cream);
+  --bg-soft: #FDF1DC;
+  --card: var(--paper);
+  --fg: var(--ink);
+  --muted: var(--muted-ink);
+  --line: #141414;
+  --shadow-color: #141414;
+  --on-accent: #141414;
+  --on-cobalt: #FFF8EC;
+  --on-coral: #141414;
+  --on-lemon: #141414;
+  --on-mint: #141414;
+  --on-violet: #FFF8EC;
+  --violet-deep: #6D28D9;
+  --on-violet-deep: #FFF8EC;
+  --pop-underline: #FFE135;
+
+  --dot-color: rgba(20, 20, 20, 0.055);
+  --dot-strong: rgba(20, 20, 20, 0.075);
+  --glow-a: rgba(255, 225, 53, 0.28);
+  --glow-b: rgba(37, 99, 235, 0.10);
+  --glow-c: rgba(255, 77, 79, 0.10);
+  --sun-ray: rgba(255, 225, 53, 0.55);
+  --scanline: rgba(20, 20, 20, 0);
+  --glow-ring: 0 0 0 0 rgba(20, 20, 20, 0);
+  --headline-glow: 0 0 0 rgba(20, 20, 20, 0);
+
+  /* structure */
+  --bd-w: 2.5px;
+  --bd: 2.5px solid var(--line);
+  --hard: 5px 5px 0 var(--shadow-color);
+  --hard-sm: 3px 3px 0 var(--shadow-color);
+  --hard-lg: 8px 8px 0 var(--shadow-color);
+  --r-lg: 22px;
+  --r-md: 16px;
+  --r-sm: 10px;
+  --r-pill: 999px;
+
+  /* spacing — strict 8px grid */
+  --s1: 8px;
+  --s2: 16px;
+  --s3: 24px;
+  --s4: 32px;
+  --s5: 40px;
+  --s6: 48px;
+  --s7: 56px;
+  --s8: 64px;
+  --s9: 72px;
+  --s10: 80px;
+  --s12: 96px;
+  --s16: 128px;
+
+  /* type */
+  --font-display: "Arial Black", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-body: "Helvetica Neue", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-mono: "SFMono-Regular", "Cascadia Code", Consolas, "Liberation Mono", monospace;
+  --fs-hero: clamp(3.6rem, 9.6vw, 9rem);
+  --fs-h2: clamp(2.2rem, 4.8vw, 4.2rem);
+  --fs-h3: clamp(1.4rem, 2.3vw, 2rem);
+  --fs-lead: clamp(1rem, 1.25vw, 1.15rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-micro: 0.75rem;
+
+  --maxw: 1280px;
+  --head-h: 78px;
+  --ease-pop: cubic-bezier(0.2, 1.35, 0.4, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --t-fast: 140ms;
+  --t-mid: 240ms;
+  --t-slow: 420ms;
+}
+
+/* Night Pop — neon darkroom */
+html[data-theme="night"] {
+  color-scheme: dark;
+
+  --bg: #14121B;
+  --bg-soft: #1B1726;
+  --card: #221D30;
+  --fg: #FFF8EC;
+  --muted: #C4BCD6;
+  --line: #FFF8EC;
+  --shadow-color: #000000;
+
+  --cobalt: #5B8CFF;
+  --lemon: #FFE135;
+  --coral: #FF6B6B;
+  --mint: #2BE8B5;
+  --violet: #B18CFF;
+
+  --on-cobalt: #10101A;
+  --on-coral: #14121B;
+  --on-lemon: #14121B;
+  --on-mint: #14121B;
+  --on-violet: #14121B;
+  --violet-deep: #B18CFF;
+  --on-violet-deep: #14121B;
+  --pop-underline: #1E3A8A;
+
+  --dot-color: rgba(255, 248, 236, 0.065);
+  --dot-strong: rgba(255, 248, 236, 0.08);
+  --glow-a: rgba(255, 225, 53, 0.10);
+  --glow-b: rgba(91, 140, 255, 0.16);
+  --glow-c: rgba(255, 107, 107, 0.12);
+  --sun-ray: rgba(91, 140, 255, 0.30);
+  --scanline: rgba(255, 248, 236, 0.026);
+  --glow-ring: 0 0 0 1px rgba(255, 248, 236, 0.08), 0 0 32px rgba(91, 140, 255, 0.22);
+  --headline-glow: 0 0 28px rgba(255, 225, 53, 0.35);
+
+  --hard: 5px 5px 0 var(--shadow-color);
+  --hard-sm: 3px 3px 0 var(--shadow-color);
+  --hard-lg: 8px 8px 0 var(--shadow-color);
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 0ms;
+    --t-mid: 0ms;
+    --t-slow: 0ms;
+  }
+}

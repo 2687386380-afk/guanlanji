@@ -1,0 +1,30 @@
+{
+  "id": "./",
+  "name": "观澜集 · Guanlan Pop Lab",
+  "short_name": "观澜集",
+  "description": "观澜集 Guanlan Pop Lab：面向全球年轻人的波普风交互实验室。AI 认知体检、观点碰撞台、25 分钟专注胶囊与知识卡片工坊，反 AI 焦虑，练习循证思考与独立判断。",
+  "description_en": "Guanlan Pop Lab is a pop-art interactive lab against AI anxiety: an AI cognition check, an evidence debate arena, a 25-minute focus capsule and a zine card forge.",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFF8EC",
+  "theme_color": "#FFF8EC",
+  "categories": ["education", "productivity", "lifestyle"],
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
