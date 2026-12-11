@@ -20,13 +20,21 @@
     myVote: 'glj_myvote',
     notes: 'glj_notes',
     done: 'glj_done',
-    forgeTpl: 'glj_forge_tpl'
+    forgeTpl: 'glj_forge_tpl',
+    forgeSeal: 'glj_forge_seal',
+    sealCount: 'glj_seal_count'
   };
 
   var CATS = ['learning', 'coding', 'research', 'aesthetics', 'attention', 'career'];
   var PERSONAS = ['pilot', 'hoarder', 'surfer', 'purist'];
+  var SEALS = ['guanlan', 'qiuzheng', 'zixing', 'none'];
+  var STAMPED_SEALS = ['guanlan', 'qiuzheng', 'zixing'];
 
   var CONTACT_MAIL = '2687386380@qq.com';
+
+  /* one localStorage value may never grow past this — a bloated or hostile entry is dropped, not parsed */
+  var LS_MAX_CHARS = 512 * 1024;
+  var storageFailed = false;
 
   /* scores: [independence x, leverage y] per option */
   var QUIZ_META = [
@@ -59,6 +67,7 @@
   var drafts = {};
   var doneEntries = [];
   var quizHistory = [];
+  var sealCount = 0;
 
   var timer = {
     duration: 25 * 60,
@@ -73,6 +82,7 @@
   var digitEls = [];
 
   var forgeTpl = 'cobalt';
+  var forgeSeal = 'guanlan';
 
   /* ---------- tiny helpers ---------- */
   function byId(id) {
@@ -112,9 +122,19 @@
   }
 
   function load(key, fallback) {
+    var raw;
     try {
-      var raw = localStorage.getItem(key);
-      if (raw === null) return fallback;
+      raw = localStorage.getItem(key);
+    } catch (err) {
+      markStorageFailed();
+      return fallback;
+    }
+    if (raw === null) return fallback;
+    if (raw.length > LS_MAX_CHARS) {
+      markStorageFailed();
+      return fallback;
+    }
+    try {
       return JSON.parse(raw);
     } catch (err) {
       return fallback;
@@ -122,27 +142,53 @@
   }
 
   function save(key, value) {
+    var raw = JSON.stringify(value);
+    if (raw.length > LS_MAX_CHARS) {
+      markStorageFailed();
+      return false;
+    }
     try {
-      localStorage.setItem(key, JSON.stringify(value));
-    } catch (err) { /* storage unavailable */ }
+      localStorage.setItem(key, raw);
+      return true;
+    } catch (err) {
+      markStorageFailed();
+      return false;
+    }
   }
 
   function setRaw(key, value) {
     try {
       localStorage.setItem(key, value);
-    } catch (err) { /* storage unavailable */ }
+      return true;
+    } catch (err) {
+      markStorageFailed();
+      return false;
+    }
   }
 
   function getRaw(key) {
     try {
       return localStorage.getItem(key);
     } catch (err) {
+      markStorageFailed();
       return null;
     }
   }
 
   function isObject(value) {
     return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+  }
+
+  /* a silent write failure would quietly lose the visitor's records — say so instead */
+  function markStorageFailed() {
+    if (storageFailed) return;
+    storageFailed = true;
+    renderStorageNote();
+  }
+
+  function renderStorageNote() {
+    var node = byId('storageNote');
+    if (node) node.hidden = !storageFailed;
   }
 
   function prefersReducedMotion() {
@@ -307,12 +353,28 @@
     replay(byId('switchFlash'), 'is-on');
   }
 
+  /* 落印：先显示，再让 CSS 播一次 280ms 的钤印动作；减少动态时直接静态呈现 */
+  function stampSeal(node) {
+    if (!node) return;
+    node.hidden = false;
+    if (prefersReducedMotion()) {
+      node.classList.remove('is-stamped');
+      return;
+    }
+    replay(node, 'is-stamped');
+  }
+
+  function sealText(key) {
+    var value = t('seal.' + key);
+    return typeof value === 'string' ? value : '';
+  }
+
   function swapContent() {
     replay(byId('main'), 'is-swap');
   }
 
-  var POP_COLORS = ['is-cobalt', 'is-lemon', 'is-coral', 'is-mint'];
-  var badgeIndex = { burst: 2, issue: 1 };
+  var POP_COLORS = ['is-shiqing', 'is-nijin', 'is-zhusha', 'is-shilv', 'is-ink'];
+  var badgeIndex = { burst: 2, issue: 4 };
 
   function popBadge(node, key) {
     if (!node) return;
@@ -355,6 +417,7 @@
     }
 
     renderSoundButton();
+    renderStorageNote();
 
     document.title = t('meta.title');
     var desc = document.querySelector('meta[name="description"]');
@@ -383,7 +446,7 @@
     var btn = byId('themeToggle');
     if (btn) btn.setAttribute('aria-pressed', isNight ? 'true' : 'false');
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', isNight ? '#14121B' : '#FFF8EC');
+    if (meta) meta.setAttribute('content', isNight ? '#0D1318' : '#F3ECE0');
   }
 
   function setLang(next) {
@@ -476,6 +539,8 @@
     var resultBox = byId('quizResult');
     if (!stage || !resultBox) return;
 
+    renderHistory();
+
     if (quiz.result) {
       stage.hidden = true;
       resultBox.hidden = false;
@@ -509,6 +574,7 @@
       var btn = make('button', 'opt');
       btn.type = 'button';
       btn.setAttribute('aria-pressed', quiz.answers[quiz.idx] === index ? 'true' : 'false');
+      btn.setAttribute('aria-keyshortcuts', String(index + 1));
       if (quiz.answers[quiz.idx] === index) btn.classList.add('is-on');
 
       var letter = make('span', 'opt__letter', String.fromCharCode(65 + index));
@@ -585,6 +651,54 @@
     }
 
     drawChart(result);
+    stampSeal(byId('rxSeal'));
+  }
+
+  function fmtStamp(raw) {
+    if (typeof raw !== 'string' || !raw) return '';
+    var d = new Date(raw);
+    if (isNaN(d.getTime())) return raw.slice(0, 10);
+    return fmtDate(d);
+  }
+
+  /* every finished check stays one click away, so a result is never a dead end */
+  function renderHistory() {
+    var block = byId('historyBlock');
+    var list = byId('historyList');
+    if (!block || !list) return;
+
+    var items = Array.isArray(quizHistory) ? quizHistory.filter(Boolean) : [];
+    clear(list);
+    block.hidden = items.length === 0;
+    if (!items.length) return;
+
+    setText('historyCount', t('calibration.historyCount').replace('{n}', String(items.length)));
+
+    items.forEach(function (entry) {
+      var persona = t('calibration.personas.' + entry.persona);
+      if (!persona || typeof persona !== 'object') return;
+      var li = make('li', 'history__item');
+      var btn = make('button', 'history-btn');
+      btn.type = 'button';
+      btn.setAttribute('data-sfx', 'click');
+      btn.appendChild(make('span', 'history-btn__name', persona.name));
+      btn.appendChild(make('span', 'history-btn__meta', entry.x + '% / ' + entry.y + '%'));
+      var stamp = fmtStamp(entry.date);
+      if (stamp) btn.appendChild(make('span', 'history-btn__date', stamp));
+      btn.addEventListener('click', function () {
+        reviewResult(entry);
+      });
+      li.appendChild(btn);
+      list.appendChild(li);
+    });
+  }
+
+  function reviewResult(entry) {
+    var clean = cleanResult(entry);
+    if (!clean) return;
+    quiz.result = clean;
+    save(LS.quiz, clean);
+    renderQuiz();
   }
 
   function svgNode(name, attrs) {
@@ -800,6 +914,11 @@
     });
 
     if (PERSONAS.indexOf(params.quiz) === -1) return null;
+
+    /* a hand-edited or truncated link must be rejected, never silently read as 0 */
+    var numeric = /^-?\d{1,4}(\.\d+)?$/;
+    if (!numeric.test(String(params.x)) || !numeric.test(String(params.y))) return null;
+
     var x = Number(params.x);
     var y = Number(params.y);
     if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
@@ -981,7 +1100,7 @@
     }
   }
 
-  function castVote(id, choice, card) {
+  function castVote(id, choice, card, seal) {
     var bucket = voteBucket(id);
     var previous = myVote[id];
 
@@ -998,15 +1117,32 @@
     save(LS.votes, votes);
     save(LS.myVote, myVote);
     updateVoteUI(card, id);
+    refreshCardSeal(card, seal, id, true);
   }
 
-  function saveNote(id, textarea, status) {
+  /* 投出立场或存下批注，就在这张议题卡角落落一枚朱文「立言」 */
+  function refreshCardSeal(card, seal, id, animate) {
+    var note = typeof notes[id] === 'string' ? notes[id].trim() : '';
+    var sealed = Boolean(myVote[id]) || note !== '';
+    card.setAttribute('data-sealed', sealed ? 'true' : 'false');
+    if (!seal) return;
+    if (!sealed) {
+      seal.hidden = true;
+      seal.classList.remove('is-stamped');
+      return;
+    }
+    if (animate) stampSeal(seal);
+    else seal.hidden = false;
+  }
+
+  function saveNote(id, textarea, status, card, seal) {
     var value = textarea.value.trim();
     if (value) notes[id] = value;
     else delete notes[id];
     save(LS.notes, notes);
     if (status) status.textContent = t('debate.saved');
     toast(t('debate.noteSaved'));
+    if (card) refreshCardSeal(card, seal, id, true);
   }
 
   function buildTopicCard(topic, id, index) {
@@ -1019,6 +1155,12 @@
     headText.appendChild(make('h3', '', topic.title));
     head.appendChild(headText);
     card.appendChild(head);
+
+    var seal = make('span', 'seal-mark seal-mark--zhuwen debate-card__seal');
+    seal.setAttribute('aria-hidden', 'true');
+    seal.hidden = true;
+    seal.appendChild(make('span', 'seal-mark__txt', sealText('liyan')));
+    card.appendChild(seal);
 
     var versus = make('div', 'versus');
 
@@ -1069,7 +1211,7 @@
       var count = make('span', 'vote-btn__count', '0');
       btn.appendChild(count);
       btn.addEventListener('click', function () {
-        castVote(id, pair[0], card);
+        castVote(id, pair[0], card, seal);
       });
       controls.appendChild(btn);
     });
@@ -1100,7 +1242,7 @@
     var saveBtn = make('button', 'btn btn--dark btn--sm', t('debate.save'));
     saveBtn.type = 'button';
     saveBtn.addEventListener('click', function () {
-      saveNote(id, area, status);
+      saveNote(id, area, status, card, seal);
     });
     area.addEventListener('input', function () {
       drafts[id] = area.value;
@@ -1112,6 +1254,7 @@
     card.appendChild(note);
 
     updateVoteUI(card, id);
+    refreshCardSeal(card, seal, id, false);
     return card;
   }
 
@@ -1316,8 +1459,12 @@
     doneEntries = doneEntries.slice(0, 120);
     save(LS.done, doneEntries);
 
+    sealCount += 1;
+    save(LS.sealCount, sealCount);
+
     renderTimer();
     renderDone();
+    stampSeal(byId('doneSeal'));
     blip('done');
 
     var modal = byId('stickerModal');
@@ -1374,6 +1521,13 @@
     var todays = doneEntries.filter(function (entry) {
       return entry && entry.date === today;
     });
+
+    /* 累计盖章数：每一颗完成的胶囊都在记录区留下一枚「定心」 */
+    var stampRow = byId('doneStamp');
+    if (stampRow) stampRow.hidden = sealCount <= 0;
+    if (sealCount > 0) {
+      setText('stampCount', t('capsule.stampCount').replace('{n}', String(sealCount)));
+    }
 
     var empty = byId('doneEmpty');
     if (empty) empty.hidden = todays.length !== 0;
@@ -1464,6 +1618,21 @@
       var active = buttons[i].getAttribute('data-tpl') === forgeTpl;
       buttons[i].setAttribute('aria-pressed', active ? 'true' : 'false');
     }
+
+    /* 落款闲章：预览卡与 Canvas 导出共用同一个选择 */
+    var stamped = STAMPED_SEALS.indexOf(forgeSeal) !== -1;
+    var sealNode = byId('forgeSeal');
+    if (sealNode) {
+      sealNode.hidden = !stamped;
+      var sealTxt = sealNode.querySelector('.seal-mark__txt');
+      if (sealTxt) sealTxt.textContent = stamped ? sealText(forgeSeal) : '';
+    }
+
+    var sealButtons = document.querySelectorAll('#forgeSeals .seal-chip');
+    for (var s = 0; s < sealButtons.length; s += 1) {
+      var sealActive = sealButtons[s].getAttribute('data-seal') === forgeSeal;
+      sealButtons[s].setAttribute('aria-pressed', sealActive ? 'true' : 'false');
+    }
   }
 
   function exportZine() {
@@ -1478,6 +1647,7 @@
     var canvas = window.PopPoster.zineCard({
       lang: lang,
       tpl: forgeTpl,
+      seal: forgeSeal,
       concept: values.concept,
       intuition: values.intuition,
       example: values.example,
@@ -1620,6 +1790,14 @@
     }
     if (done.length > 120) return null;
 
+    var count = 0;
+    if (data.sealCount !== undefined && data.sealCount !== null) {
+      if (typeof data.sealCount !== 'number' || !Number.isFinite(data.sealCount)) return null;
+      if (data.sealCount < 0 || data.sealCount > 99999) return null;
+      if (Math.floor(data.sealCount) !== data.sealCount) return null;
+      count = data.sealCount;
+    }
+
     return {
       theme: raw.theme,
       lang: raw.lang,
@@ -1628,7 +1806,8 @@
       notes: notes,
       quiz: quiz,
       quizHistory: history,
-      done: done
+      done: done,
+      sealCount: count
     };
   }
 
@@ -1649,7 +1828,8 @@
         notes: notes,
         quiz: quiz.result ? cleanResult(quiz.result) : null,
         quizHistory: quizHistory,
-        done: doneEntries
+        done: doneEntries,
+        sealCount: sealCount
       }
     };
     downloadBlob(
@@ -1666,6 +1846,7 @@
     save(LS.notes, clean.notes);
     save(LS.quizHistory, clean.quizHistory);
     save(LS.done, clean.done);
+    save(LS.sealCount, clean.sealCount);
     if (clean.quiz) {
       save(LS.quiz, clean.quiz);
     } else {
@@ -1724,6 +1905,44 @@
     });
   }
 
+  /* ---------- quiz keyboard shortcuts ---------- */
+  function isTyping(node) {
+    if (!node || !node.tagName) return false;
+    var tag = node.tagName;
+    return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || node.isContentEditable === true;
+  }
+
+  function initQuizKeys() {
+    document.addEventListener('keydown', function (event) {
+      var key = event.key;
+      if (typeof key !== 'string') return;
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (isTyping(event.target)) return;
+      if (document.querySelector('dialog[open]')) return;
+
+      var stage = byId('quizStage');
+      if (!stage || stage.hidden || quiz.result) return;
+
+      var questions = t('calibration.questions');
+      if (!Array.isArray(questions) || !questions.length) return;
+
+      if (key.length === 1 && key >= '1' && key <= '4') {
+        var index = Number(key) - 1;
+        var question = questions[quiz.idx];
+        if (!question || !Array.isArray(question.options) || index >= question.options.length) return;
+        event.preventDefault();
+        chooseAnswer(index);
+        return;
+      }
+
+      if (key === 'ArrowLeft' && quiz.idx > 0) {
+        event.preventDefault();
+        quiz.idx -= 1;
+        renderQuiz();
+      }
+    });
+  }
+
   /* ---------- nav spy ---------- */
   function initNavSpy() {
     if (!('IntersectionObserver' in window)) return;
@@ -1775,6 +1994,14 @@
     var storedTpl = load(LS.forgeTpl, 'cobalt');
     forgeTpl = ['cobalt', 'lemon', 'coral', 'mint'].indexOf(storedTpl) !== -1 ? storedTpl : 'cobalt';
 
+    var storedSeal = load(LS.forgeSeal, 'guanlan');
+    forgeSeal = SEALS.indexOf(storedSeal) !== -1 ? storedSeal : 'guanlan';
+
+    var storedCount = load(LS.sealCount, 0);
+    sealCount = typeof storedCount === 'number' && Number.isFinite(storedCount) && storedCount > 0
+      ? Math.min(99999, Math.floor(storedCount))
+      : 0;
+
     sound.on = getRaw(LS.sound) === 'on';
   }
 
@@ -1806,15 +2033,13 @@
     renderAll();
     buildTimerDigits();
     renderTimer();
+    initQuizKeys();
     initNavSpy();
     initServiceWorker();
 
     window.addEventListener('hashchange', function () {
-      var next = parseShareHash();
-      if (next) {
-        shared = next;
-        renderShared();
-      }
+      shared = parseShareHash();
+      renderShared();
     });
 
     if (shared) {
@@ -2011,6 +2236,20 @@
         forgeTpl = tpl;
         save(LS.forgeTpl, forgeTpl);
         renderForge();
+      });
+    }
+
+    var sealWrap = byId('forgeSeals');
+    if (sealWrap) {
+      sealWrap.addEventListener('click', function (event) {
+        var target = event.target.closest('.seal-chip');
+        if (!target) return;
+        var key = target.getAttribute('data-seal');
+        if (SEALS.indexOf(key) === -1) return;
+        forgeSeal = key;
+        save(LS.forgeSeal, forgeSeal);
+        renderForge();
+        if (STAMPED_SEALS.indexOf(key) !== -1) stampSeal(byId('forgeSeal'));
       });
     }
 

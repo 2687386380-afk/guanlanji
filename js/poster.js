@@ -6,30 +6,31 @@
 (function () {
   'use strict';
 
-  var INK = '#141414';
-  var CREAM = '#FFF8EC';
-  var PAPER = '#FFFDF7';
+  /* 宣纸重彩青绿 + 浓墨线框 + 朱砂落款 */
+  var INK = '#14191D';      /* 徽墨松烟 */
+  var CREAM = '#F3ECE0';    /* 温润古宣 */
+  var PAPER = '#FAF6EC';    /* 素宣 */
   var PALETTE = {
-    cobalt: '#2563EB',
-    lemon: '#FFE135',
-    coral: '#FF4D4F',
-    mint: '#00D2A0',
-    violet: '#8B5CF6'
+    cobalt: '#174E7C',      /* 石青 */
+    lemon: '#D49623',       /* 泥金 */
+    coral: '#C63B27',       /* 朱砂 */
+    mint: '#1B6F5C',        /* 石绿 */
+    violet: '#633A8E'       /* 紫矿 */
   };
 
   var FONT_DISPLAY = '"Arial Black","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif';
   var FONT_BODY = '"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif';
   var FONT_MONO = 'Consolas,"Courier New","PingFang SC",monospace';
 
-  var ISSUE_SHORT = 'ISSUE #01';
-  var ISSUE_LONG = 'ISSUE #01 · GUANLAN POP LAB';
+  var ISSUE_SHORT = 'VOL. 01';
+  var ISSUE_LONG = 'VOL. 01 · GUANLAN POP LAB';
   var SITE = 'GUANLANJI.CN';
 
   var ZINE = {
-    cobalt: { bg: '#2563EB', fg: '#FFF8EC', accent: '#FFE135', accentFg: '#141414' },
-    lemon: { bg: '#FFE135', fg: '#141414', accent: '#FF4D4F', accentFg: '#141414' },
-    coral: { bg: '#FF4D4F', fg: '#141414', accent: '#FFE135', accentFg: '#141414' },
-    mint: { bg: '#00D2A0', fg: '#141414', accent: '#8B5CF6', accentFg: '#FFF8EC' }
+    cobalt: { bg: '#174E7C', fg: '#FAF6EC', accent: '#D49623', accentFg: '#14191D' },
+    lemon: { bg: '#D49623', fg: '#14191D', accent: '#C63B27', accentFg: '#FAF6EC' },
+    coral: { bg: '#C63B27', fg: '#FAF6EC', accent: '#D49623', accentFg: '#14191D' },
+    mint: { bg: '#1B6F5C', fg: '#FAF6EC', accent: '#D49623', accentFg: '#14191D' }
   };
 
   function makeCanvas(w, h) {
@@ -268,31 +269,88 @@
     ctx.restore();
   }
 
-  function drawSeal(ctx, cx, cy, r, copy) {
+  function isCjkChar(ch) {
+    var code = ch.charCodeAt(0);
+    return code >= 0x3400 && code <= 0x9fff;
+  }
+
+  function sealLabel(copy, key) {
+    if (!key || key === 'none') return '';
+    var seals = copy.seal || {};
+    return typeof seals[key] === 'string' ? seals[key] : '';
+  }
+
+  /* 双线朱砂方印：两字竖排 + 田字格；英文印文退化为单行落款 */
+  function drawSquareSeal(ctx, cx, cy, size, text, opts) {
+    var o = opts || {};
+    var red = o.red || PALETTE.coral;
+    var paper = o.paper || PAPER;
+    var zhuwen = o.style !== 'baiwen';
+    var label = String(text || '').trim();
+    if (!label) return false;
+
+    var chars = Array.from(label);
+    var vertical = chars.length === 2 && isCjkChar(chars[0]) && isCjkChar(chars[1]);
+
     ctx.save();
     ctx.translate(cx, cy);
-    ctx.rotate(-0.08);
-    ctx.beginPath();
-    ctx.arc(0, 0, r, 0, Math.PI * 2);
-    ctx.fillStyle = PALETTE.coral;
+    ctx.rotate(-0.035);
+
+    var half = size / 2;
+    var radius = Math.max(4, size * 0.08);
+    var inset = size * 0.115;
+
+    /* 印面 */
+    pathRound(ctx, -half, -half, size, size, radius);
+    ctx.fillStyle = zhuwen ? paper : red;
     ctx.fill();
-    ctx.strokeStyle = INK;
-    ctx.lineWidth = 4;
+
+    /* 双线：外粗内细 */
+    ctx.strokeStyle = red;
+    ctx.lineWidth = Math.max(3, size * 0.07);
+    pathRound(ctx, -half, -half, size, size, radius);
     ctx.stroke();
+    ctx.lineWidth = Math.max(1.5, size * 0.026);
+    pathRound(ctx, -half + inset, -half + inset, size - inset * 2, size - inset * 2, Math.max(2, radius - inset * 0.4));
+    ctx.stroke();
+
+    /* 田字格 */
+    ctx.globalAlpha = 0.45;
+    ctx.lineWidth = Math.max(1, size * 0.02);
     ctx.beginPath();
-    ctx.arc(0, 0, r - 10, 0, Math.PI * 2);
-    ctx.setLineDash([5, 5]);
-    ctx.lineWidth = 2;
+    ctx.moveTo(0, -half + inset);
+    ctx.lineTo(0, half - inset);
+    ctx.moveTo(-half + inset, 0);
+    ctx.lineTo(half - inset, 0);
     ctx.stroke();
-    ctx.setLineDash([]);
+    ctx.globalAlpha = 1;
+
+    /* 印文：先描一圈底色敲掉格线，再落字 */
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    setFont(ctx, r * 0.40, 900, FONT_DISPLAY);
-    ctx.fillStyle = INK;
-    ctx.fillText(copy.poster.seal, 0, -r * 0.14);
-    setFont(ctx, r * 0.15, 700, FONT_MONO);
-    ctx.fillText(copy.poster.sealSub, 0, r * 0.34);
+    ctx.lineJoin = 'round';
+    ctx.fillStyle = zhuwen ? red : paper;
+    ctx.strokeStyle = zhuwen ? paper : red;
+
+    if (vertical) {
+      var glyph = size * 0.34;
+      setFont(ctx, glyph, 900, FONT_DISPLAY);
+      ctx.lineWidth = Math.max(4, glyph * 0.16);
+      var offset = size * 0.215;
+      ctx.strokeText(chars[0], 0, -offset);
+      ctx.fillText(chars[0], 0, -offset);
+      ctx.strokeText(chars[1], 0, offset);
+      ctx.fillText(chars[1], 0, offset);
+    } else {
+      var fitted = fitFont(ctx, label, size * 0.7, size * 0.2, 900, FONT_DISPLAY);
+      setFont(ctx, fitted, 900, FONT_DISPLAY);
+      ctx.lineWidth = Math.max(3, fitted * 0.14);
+      ctx.strokeText(label, 0, 0);
+      ctx.fillText(label, 0, 0);
+    }
+
     ctx.restore();
+    return true;
   }
 
   function drawBand(ctx, y, h, w, tagline) {
@@ -301,14 +359,14 @@
     ctx.save();
     ctx.textBaseline = 'middle';
     setFont(ctx, 16, 700, FONT_MONO);
-    ctx.fillStyle = 'rgba(255,248,236,0.72)';
+    ctx.fillStyle = 'rgba(250,246,236,0.78)';
     ctx.textAlign = 'left';
     ctx.fillText(ISSUE_SHORT, 48, y + h / 2);
     ctx.textAlign = 'right';
     ctx.fillText(SITE, w - 48, y + h / 2);
     var size = fitFont(ctx, tagline, 600, 20, 700, FONT_MONO);
     setFont(ctx, size, 700, FONT_MONO);
-    ctx.fillStyle = CREAM;
+    ctx.fillStyle = PAPER;
     ctx.textAlign = 'center';
     ctx.fillText(tagline, w / 2, y + h / 2);
     ctx.restore();
@@ -360,7 +418,7 @@
     ctx.restore();
 
     ctx.save();
-    ctx.strokeStyle = 'rgba(20,20,20,0.22)';
+    ctx.strokeStyle = 'rgba(20,25,29,0.22)';
     ctx.lineWidth = 1.5;
     for (var i = 1; i < 4; i += 1) {
       ctx.beginPath();
@@ -386,7 +444,7 @@
     ctx.restore();
 
     setFont(ctx, 11, 700, FONT_MONO);
-    ctx.fillStyle = 'rgba(20,20,20,0.58)';
+    ctx.fillStyle = 'rgba(20,25,29,0.7)';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
     ctx.fillText(copy.calibration.quad.tl, x0 + 8, y0 + 8);
@@ -398,7 +456,7 @@
     ctx.fillText(copy.calibration.quad.br, x0 + w - 8, y0 + h - 22);
 
     setFont(ctx, 14, 700, FONT_MONO);
-    ctx.fillStyle = 'rgba(20,20,20,0.6)';
+    ctx.fillStyle = 'rgba(20,25,29,0.7)';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
     ctx.fillText('0', x0 - 4, y0 + h + 8);
@@ -422,7 +480,7 @@
     var dx = x0 + (clamp(scoreX, 0, 100) / 100) * w;
     var dy = y0 + (1 - clamp(scoreY, 0, 100) / 100) * h;
     ctx.save();
-    ctx.strokeStyle = 'rgba(20,20,20,0.6)';
+    ctx.strokeStyle = 'rgba(20,25,29,0.7)';
     ctx.lineWidth = 2;
     ctx.setLineDash([5, 6]);
     ctx.beginPath();
@@ -467,21 +525,21 @@
     ctx.restore();
   }
 
-  function drawScoreCard(ctx, x, y, w, h, fill, label, value, barColor) {
+  function drawScoreCard(ctx, x, y, w, h, fill, ink, label, value, barColor) {
     box(ctx, x, y, w, h, fill, { r: 16, lw: 5, shadow: 7 });
     ctx.save();
     setFont(ctx, 17, 700, FONT_MONO);
-    ctx.fillStyle = 'rgba(20,20,20,0.68)';
+    ctx.fillStyle = ink;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
     ctx.fillText(label.toUpperCase(), x + 24, y + 20);
     setFont(ctx, 54, 900, FONT_DISPLAY);
-    ctx.fillStyle = INK;
+    ctx.fillStyle = ink;
     ctx.fillText(value + '%', x + 22, y + 44);
     var railW = w - 48;
     ctx.strokeStyle = INK;
     ctx.lineWidth = 3;
-    ctx.fillStyle = CREAM;
+    ctx.fillStyle = PAPER;
     ctx.fillRect(x + 24, y + h - 26, railW, 10);
     ctx.strokeRect(x + 24, y + h - 26, railW, 10);
     ctx.fillStyle = barColor;
@@ -564,7 +622,7 @@
     box(ctx, 56, 40, 968, 216, PALETTE.cobalt, { r: 20, lw: 8, shadow: 12 });
     ctx.save();
     setFont(ctx, 19, 700, FONT_MONO);
-    ctx.fillStyle = 'rgba(255,248,236,0.82)';
+    ctx.fillStyle = 'rgba(250,246,236,0.82)';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
     ctx.fillText(copy.poster.eyebrow, 100, 74);
@@ -577,23 +635,22 @@
     drawWrapped(ctx, copy.poster.sub, 100, 186, 690, 28, {
       size: 23,
       weight: 500,
-      color: 'rgba(255,248,236,0.86)',
+      color: 'rgba(250,246,236,0.86)',
       maxLines: 1
     });
     ctx.restore();
 
-    /* header sticker */
+    /* header seal */
     ctx.save();
     ctx.translate(926, 152);
-    ctx.rotate(-0.07);
-    box(ctx, -66, -56, 132, 112, PALETTE.lemon, { r: 14, lw: 5, shadow: 6 });
+    box(ctx, -66, -56, 132, 112, PALETTE.coral, { r: 10, lw: 5, shadow: 6 });
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    setFont(ctx, 30, 900, FONT_DISPLAY);
-    ctx.fillStyle = INK;
-    ctx.fillText('POP', 0, -10);
+    setFont(ctx, 34, 900, FONT_DISPLAY);
+    ctx.fillStyle = PAPER;
+    ctx.fillText(copy.poster.seal, 0, -10);
     setFont(ctx, 13, 700, FONT_MONO);
-    ctx.fillText('LAB / 01', 0, 26);
+    ctx.fillText(ISSUE_SHORT, 0, 28);
     ctx.restore();
 
     halftoneBurst(ctx, 1000, 300, 116, PALETTE.lemon, 0.5);
@@ -601,7 +658,7 @@
 
     /* persona */
     setFont(ctx, 20, 700, FONT_MONO);
-    ctx.fillStyle = 'rgba(20,20,20,0.6)';
+    ctx.fillStyle = 'rgba(20,25,29,0.7)';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
     ctx.fillText(copy.calibration.resultKicker, 74, 288);
@@ -618,7 +675,7 @@
     drawWrapped(ctx, persona.tag, 76, 434, 880, 32, {
       size: 26,
       weight: 700,
-      color: 'rgba(20,20,20,0.78)',
+      color: 'rgba(20,25,29,0.78)',
       maxLines: 2
     });
 
@@ -627,13 +684,13 @@
     drawQuadrant(ctx, 72, 536, 500, 420, scoreX, scoreY, copy);
 
     /* scores */
-    drawScoreCard(ctx, 604, 536, 404, 132, PALETTE.mint, copy.poster.scoreInd, scoreX, PALETTE.cobalt);
-    drawScoreCard(ctx, 604, 682, 404, 132, PALETTE.lemon, copy.poster.scoreLev, scoreY, PALETTE.violet);
+    drawScoreCard(ctx, 604, 536, 404, 132, PALETTE.mint, PAPER, copy.poster.scoreInd, scoreX, PALETTE.cobalt);
+    drawScoreCard(ctx, 604, 682, 404, 132, PALETTE.lemon, INK, copy.poster.scoreLev, scoreY, PALETTE.violet);
 
     dashedBox(ctx, 604, 828, 404, 128, PAPER, INK, 4);
     ctx.save();
     setFont(ctx, 17, 700, FONT_MONO);
-    ctx.fillStyle = 'rgba(20,20,20,0.62)';
+    ctx.fillStyle = 'rgba(20,25,29,0.7)';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
     ctx.fillText(copy.poster.date.toUpperCase(), 628, 852);
@@ -691,18 +748,18 @@
       drawLines(ctx, block.lines, 130, ry, stack.lineHeight, {
         size: stack.size,
         weight: 500,
-        color: 'rgba(20,20,20,0.88)'
+        color: 'rgba(20,25,29,0.88)'
       });
       ry += block.height + 16;
     }
 
     /* date + seal */
     setFont(ctx, 18, 700, FONT_MONO);
-    ctx.fillStyle = 'rgba(20,20,20,0.6)';
+    ctx.fillStyle = 'rgba(20,25,29,0.7)';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
     ctx.fillText(copy.poster.date + ' · ' + formatDate(lang), 74, 1330);
-    drawSeal(ctx, 958, 1312, 52, copy);
+    drawSquareSeal(ctx, 958, 1312, 96, sealLabel(copy, 'mingbian'), { style: 'baiwen' });
 
     /* footer band */
     drawBand(ctx, 1372, 68, W, copy.poster.line);
@@ -749,16 +806,12 @@
 
     /* concept */
     var concept = String(o.concept || '').trim() || copy.forge.cardEmptyConcept;
-    var conceptColor = String(o.concept || '').trim() ? tpl.fg : 'rgba(20,20,20,0.4)';
-    if (tplKey === 'cobalt' && !String(o.concept || '').trim()) {
-      conceptColor = 'rgba(255,248,236,0.5)';
-    }
     var conceptLayout = layoutText(ctx, concept, 960, 3, [76, 68, 60, 52, 46, 40], 900, FONT_DISPLAY, 1.08);
     drawLines(ctx, conceptLayout.lines, 56, 124, conceptLayout.lineHeight, {
       size: conceptLayout.size,
       weight: 900,
       family: FONT_DISPLAY,
-      color: conceptColor
+      color: tpl.fg
     });
     var conceptEnd = 124 + conceptLayout.lines.length * conceptLayout.lineHeight;
 
@@ -796,11 +849,6 @@
       String(o.counter || '').trim() || copy.forge.cardEmpty
     ];
     var blockAccents = [PALETTE.cobalt, PALETTE.mint, PALETTE.coral];
-    var blockFilled = [
-      Boolean(String(o.intuition || '').trim()),
-      Boolean(String(o.example || '').trim()),
-      Boolean(String(o.counter || '').trim())
-    ];
 
     var stack = stackBlocks(ctx, blockTexts, panelW - 110, [28, 26, 24, 22, 20, 18], 500, FONT_BODY, 1.3, {
       maxLines: 3,
@@ -818,7 +866,7 @@
     for (var b = 0; b < stack.blocks.length; b += 1) {
       var block = stack.blocks[b];
       var panelH = block.height + extra;
-      box(ctx, panelX, py, panelW, panelH, CREAM, { r: 16, lw: 5, shadow: 8 });
+      box(ctx, panelX, py, panelW, panelH, PAPER, { r: 16, lw: 5, shadow: 8 });
       ctx.save();
       ctx.fillStyle = blockAccents[b];
       ctx.fillRect(panelX + 16, py + 16, 10, panelH - 32);
@@ -834,13 +882,13 @@
       ctx.lineWidth = 3;
       ctx.stroke();
       setFont(ctx, 13, 900, FONT_DISPLAY);
-      ctx.fillStyle = INK;
+      ctx.fillStyle = tpl.accentFg;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('0' + (b + 1), panelX + 64, py + 49);
 
       setFont(ctx, 18, 700, FONT_MONO);
-      ctx.fillStyle = 'rgba(20,20,20,0.62)';
+      ctx.fillStyle = INK;
       ctx.textAlign = 'left';
       ctx.textBaseline = 'top';
       ctx.fillText(blockTitles[b].toUpperCase(), panelX + 100, py + 38);
@@ -848,7 +896,7 @@
       drawLines(ctx, block.lines, panelX + 56, py + 84, stack.lineHeight, {
         size: stack.size,
         weight: 500,
-        color: blockFilled[b] ? 'rgba(20,20,20,0.9)' : 'rgba(20,20,20,0.35)'
+        color: INK
       });
       ctx.restore();
       py += panelH + gap;
@@ -879,7 +927,7 @@
     ctx.restore();
 
     halftoneBurst(ctx, 922, 1200, 96, tpl.accent, 0.45);
-    drawSeal(ctx, 922, 1200, 62, copy);
+    drawSquareSeal(ctx, 922, 1200, 112, sealLabel(copy, o.seal), { style: 'zhuwen' });
     /* bottom band */
     drawBand(ctx, 1290, 60, W, copy.poster.line);
 

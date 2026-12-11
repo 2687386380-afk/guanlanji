@@ -1,56 +1,88 @@
 /* ============================================================
-   Guanlan Pop Lab — design tokens
-   Sun Pop (default) + Night Pop, 8px grid, hard-edge pop system
+   观澜集 Guanlan Pop Lab — design tokens
+   青绿重彩 Mineral Day（默认） × 玄墨泼彩 Ink Night
+   中国画重彩青绿 · 敦煌岩彩 · 浓墨筋骨
    ============================================================ */
 
 :root {
   color-scheme: light;
 
-  /* raw palette */
-  --cream: #FFF8EC;
-  --paper: #FFFDF7;
-  --ink: #141414;
-  --cobalt: #2563EB;
-  --lemon: #FFE135;
-  --coral: #FF4D4F;
-  --mint: #00D2A0;
-  --violet: #8B5CF6;
-  --muted-ink: #5B564C;
+  /* 纸本 */
+  --xuan: #F3ECE0;        /* 温润古宣 */
+  --xuan-card: #FAF6EC;   /* 素宣 */
+  --xuan-soft: #EAE0CE;   /* 绢本暖底 */
+
+  /* 墨 */
+  --mo: #14191D;          /* 徽墨松烟 */
+  --mo-soft: #4D575F;     /* 次级墨 */
+
+  /* 五大传统矿物重彩 */
+  --shiqing: #174E7C;     /* 石青 · 主色 */
+  --shilv: #1B6F5C;       /* 石绿 · 孔雀石 */
+  --zhusha: #C63B27;      /* 朱砂 */
+  --nijin: #D49623;       /* 藤黄 / 泥金 */
+  --zikuang: #633A8E;     /* 紫矿 / 绛紫 */
+  --zikuang-deep: #52306F;
+
+  /* 不随主题翻转的墨与纸：彩色块上的描边、阴影与反白字 */
+  --ink-fixed: #14191D;
+  --paper-fixed: #FAF6EC;
 
   /* semantic */
-  --bg: var(--cream);
-  --bg-soft: #FDF1DC;
-  --card: var(--paper);
-  --fg: var(--ink);
-  --muted: var(--muted-ink);
-  --line: #141414;
-  --shadow-color: #141414;
-  --on-accent: #141414;
-  --on-cobalt: #FFF8EC;
-  --on-coral: #141414;
-  --on-lemon: #141414;
-  --on-mint: #141414;
-  --on-violet: #FFF8EC;
-  --violet-deep: #6D28D9;
-  --on-violet-deep: #FFF8EC;
-  --pop-underline: #FFE135;
+  --bg: var(--xuan);
+  --bg-soft: var(--xuan-soft);
+  --card: var(--xuan-card);
+  --fg: var(--mo);
+  --muted: var(--mo-soft);
+  --line: var(--mo);
+  --shadow-color: var(--mo);
 
-  --dot-color: rgba(20, 20, 20, 0.055);
-  --dot-strong: rgba(20, 20, 20, 0.075);
-  --glow-a: rgba(255, 225, 53, 0.28);
-  --glow-b: rgba(37, 99, 235, 0.10);
-  --glow-c: rgba(255, 77, 79, 0.10);
-  --sun-ray: rgba(255, 225, 53, 0.55);
-  --scanline: rgba(20, 20, 20, 0);
-  --glow-ring: 0 0 0 0 rgba(20, 20, 20, 0);
-  --headline-glow: 0 0 0 rgba(20, 20, 20, 0);
+  --on-shiqing: var(--paper-fixed);
+  --on-zhusha: var(--paper-fixed);
+  --on-nijin: var(--ink-fixed);
+  --on-shilv: var(--paper-fixed);
+  --on-zikuang: var(--paper-fixed);
+  --on-zikuang-deep: var(--paper-fixed);
 
-  /* structure */
-  --bd-w: 2.5px;
-  --bd: 2.5px solid var(--line);
-  --hard: 5px 5px 0 var(--shadow-color);
-  --hard-sm: 3px 3px 0 var(--shadow-color);
-  --hard-lg: 8px 8px 0 var(--shadow-color);
+  /* 标题下划线：淡泥金，石青字压在上面仍 ≥ 4.5:1 */
+  --title-underline: #E8C88A;
+
+  /* 印章 */
+  --seal-ink: #14191D;
+  --on-seal-ink: #F2E4C2;
+
+  /* 金石印章：印泥与印面不随主题翻转 —— 朱文（白底朱砂框字）/ 白文（朱砂底白字） */
+  --seal-red: #C63B27;
+  --seal-paper: #FAF6EC;
+
+  /* 卷轴跑马灯 */
+  --ticker-bg: #14191D;
+  --ticker-fg: #F2E4C2;
+  --ticker-star: #E3AC3B;
+
+  /* 页脚 */
+  --foot-bg: #14191D;
+  --foot-fg: #EFE7D6;
+  --foot-accent: #D49623;
+  --foot-warn: #E65C49;
+
+  /* 宣纸点阵 · 山岚 · 水纹 */
+  --dot-color: rgba(20, 25, 29, 0.06);
+  --dot-strong: rgba(20, 25, 29, 0.085);
+  --mist-a: rgba(27, 111, 92, 0.10);
+  --mist-b: rgba(23, 78, 124, 0.12);
+  --mist-c: rgba(212, 150, 35, 0.10);
+  --wave-line: rgba(23, 78, 124, 0.12);
+  --scanline: rgba(20, 25, 29, 0);
+  --glow-ring: 0 0 0 0 rgba(20, 25, 29, 0);
+  --headline-glow: 0 0 0 rgba(20, 25, 29, 0);
+
+  /* structure — 2px 墨线 + 克制硬阴影 */
+  --bd-w: 2px;
+  --bd: 2px solid var(--line);
+  --hard: 4px 4px 0 var(--shadow-color);
+  --hard-sm: 2px 2px 0 var(--shadow-color);
+  --hard-lg: 6px 6px 0 var(--shadow-color);
   --r-lg: 22px;
   --r-md: 16px;
   --r-sm: 10px;
@@ -92,46 +124,55 @@
   --t-slow: 420ms;
 }
 
-/* Night Pop — neon darkroom */
+/* 玄墨泼彩 — 夜游泥金 */
 html[data-theme="night"] {
   color-scheme: dark;
 
-  --bg: #14121B;
-  --bg-soft: #1B1726;
-  --card: #221D30;
-  --fg: #FFF8EC;
-  --muted: #C4BCD6;
-  --line: #FFF8EC;
-  --shadow-color: #000000;
+  --xuan: #0D1318;        /* 玄青深墨 */
+  --xuan-card: #151E26;   /* 松烟夜青 */
+  --xuan-soft: #1D2933;
+  --mo: #EFE7D6;          /* 月白宣纸 */
+  --mo-soft: #B4B0A4;
+  --line: #8B98A4;
+  --shadow-color: #04070A;
 
-  --cobalt: #5B8CFF;
-  --lemon: #FFE135;
-  --coral: #FF6B6B;
-  --mint: #2BE8B5;
-  --violet: #B18CFF;
+  --shiqing: #4CA3DF;     /* 亮石青 */
+  --shilv: #36B097;       /* 翠石绿 */
+  --zhusha: #E65C49;      /* 亮朱砂 */
+  --nijin: #E3AC3B;       /* 赤金 */
+  --zikuang: #A982D9;     /* 石紫 */
+  --zikuang-deep: #A982D9;
 
-  --on-cobalt: #10101A;
-  --on-coral: #14121B;
-  --on-lemon: #14121B;
-  --on-mint: #14121B;
-  --on-violet: #14121B;
-  --violet-deep: #B18CFF;
-  --on-violet-deep: #14121B;
-  --pop-underline: #1E3A8A;
+  --on-shiqing: #0D1318;
+  --on-zhusha: #0D1318;
+  --on-nijin: #0D1318;
+  --on-shilv: #0D1318;
+  --on-zikuang: #0D1318;
+  --on-zikuang-deep: #0D1318;
 
-  --dot-color: rgba(255, 248, 236, 0.065);
-  --dot-strong: rgba(255, 248, 236, 0.08);
-  --glow-a: rgba(255, 225, 53, 0.10);
-  --glow-b: rgba(91, 140, 255, 0.16);
-  --glow-c: rgba(255, 107, 107, 0.12);
-  --sun-ray: rgba(91, 140, 255, 0.30);
-  --scanline: rgba(255, 248, 236, 0.026);
-  --glow-ring: 0 0 0 1px rgba(255, 248, 236, 0.08), 0 0 32px rgba(91, 140, 255, 0.22);
-  --headline-glow: 0 0 28px rgba(255, 225, 53, 0.35);
+  --title-underline: #143046;
 
-  --hard: 5px 5px 0 var(--shadow-color);
-  --hard-sm: 3px 3px 0 var(--shadow-color);
-  --hard-lg: 8px 8px 0 var(--shadow-color);
+  --seal-ink: #EFE7D6;
+  --on-seal-ink: #14191D;
+
+  --ticker-bg: #0B1A26;
+  --ticker-fg: #E3AC3B;
+  --ticker-star: #EFE7D6;
+
+  --foot-bg: #0A0F13;
+  --foot-fg: #EFE7D6;
+  --foot-accent: #E3AC3B;
+  --foot-warn: #E65C49;
+
+  --dot-color: rgba(239, 231, 214, 0.06);
+  --dot-strong: rgba(239, 231, 214, 0.085);
+  --mist-a: rgba(54, 176, 151, 0.10);
+  --mist-b: rgba(76, 163, 223, 0.12);
+  --mist-c: rgba(227, 172, 59, 0.10);
+  --wave-line: rgba(76, 163, 223, 0.14);
+  --scanline: rgba(239, 231, 214, 0.024);
+  --glow-ring: 0 0 0 1px rgba(239, 231, 214, 0.08), 0 0 32px rgba(76, 163, 223, 0.18);
+  --headline-glow: 0 0 28px rgba(227, 172, 59, 0.26);
 }
 
 /* reduced motion */

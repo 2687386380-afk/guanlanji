@@ -1,7 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="观澜集 Guanlan Pop Lab">
   <title>观澜集 · Guanlan Pop Lab</title>
-  <rect width="512" height="512" rx="104" fill="#FFE135"/>
-  <rect x="18" y="18" width="476" height="476" rx="88" fill="none" stroke="#141414" stroke-width="24"/>
-  <path d="M104 344c53-84 107-84 160 0s107 84 160 0" fill="none" stroke="#2563EB" stroke-width="48" stroke-linecap="round"/>
-  <circle cx="380" cy="132" r="58" fill="#FF4D4F" stroke="#141414" stroke-width="20"/>
+  <rect width="512" height="512" rx="104" fill="#F3ECE0"/>
+  <rect x="18" y="18" width="476" height="476" rx="88" fill="none" stroke="#14191D" stroke-width="24"/>
+  <path d="M96 296c52-82 104-82 160 0s108 82 160 0" fill="none" stroke="#174E7C" stroke-width="44" stroke-linecap="round"/>
+  <path d="M96 366c52-56 104-56 160 0s108 56 160 0" fill="none" stroke="#1B6F5C" stroke-width="26" stroke-linecap="round"/>
+  <rect x="96" y="420" width="320" height="26" rx="13" fill="#D49623"/>
+  <rect x="336" y="88" width="96" height="96" rx="14" fill="#C63B27" stroke="#14191D" stroke-width="18"/>
 </svg>

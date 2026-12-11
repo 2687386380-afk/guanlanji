@@ -8,16 +8,26 @@ window.I18N = {
       "name": "观澜集",
       "sub": "Guanlan Pop Lab"
     },
+    "seal": {
+      "mingbian": "明辨",
+      "liyan": "立言",
+      "dingxin": "定心",
+      "guanlan": "观澜",
+      "qiuzheng": "求证",
+      "zixing": "自省",
+      "none": "无印"
+    },
     "nav": {
       "aria": "主导航",
       "labs": "实验室",
       "debate": "观点碰撞",
       "capsule": "专注胶囊",
       "forge": "卡片工坊",
+      "toolbox": "工具矩阵",
       "langAria": "切换语言",
       "themeAria": "切换主题",
-      "themeSun": "日光波普",
-      "themeNight": "霓虹暗房",
+      "themeSun": "青绿重彩",
+      "themeNight": "玄墨泼彩",
       "soundAria": "开启或关闭波普点击音",
       "soundOn": "波普点击音：开",
       "soundOff": "波普点击音：关",
@@ -41,10 +51,12 @@ window.I18N = {
       "sticker1": "AI 认知体检",
       "sticker2": "观点碰撞台",
       "sticker3": "专注胶囊",
-      "badgesAria": "波普贴纸徽章",
-      "badge1Aria": "弹一下波普贴纸，换个颜色和词",
-      "badge2Aria": "弹一下期号贴纸，换个颜色",
-      "burstWords": ["POP!", "ZAP!", "WOW!", "BAM!"],
+      "sticker4": "卡片工坊",
+      "badgesAria": "朱砂方印与卷次墨章",
+      "badge1Aria": "钤一下朱砂方印，换个颜色和印文",
+      "badge2Aria": "钤一下卷次墨章，换个颜色",
+      "issueLabel": "卷次",
+      "burstWords": ["观澜", "观水", "知澜", "见微"],
       "statusTitle": "反焦虑波普状态条",
       "statusHint": "点一下，切换今日状态",
       "statusCycle": "切换今日状态",
@@ -79,7 +91,7 @@ window.I18N = {
       "back": "上一题",
       "retake": "再测一次",
       "quizTag": "情景题",
-      "answerHint": "选一个最接近你真实行为的选项，而不是最理想的那个。",
+      "answerHint": "选一个最接近你真实行为的选项，而不是最理想的那个。键盘可直接按 1–4 选择，← 回到上一题。",
       "resultKicker": "你的波普原型",
       "scoreInd": "独立主导度",
       "scoreLev": "工具杠杆率",
@@ -89,6 +101,9 @@ window.I18N = {
       "shareLink": "复制分享链接",
       "shareCopied": "分享链接已复制，发给朋友看看",
       "shareFail": "复制失败，请手动复制地址栏链接",
+      "historyTitle": "诊断回看",
+      "historyCount": "共 {n} 条记录",
+      "historyNote": "点一条记录即可回看当时的象限得分与处方；记录只保存在本机浏览器，最多保留最近 20 条。",
       "questions": [
         {
           "prompt": "遇到不会的题，你的第一反应是？",
@@ -357,6 +372,7 @@ window.I18N = {
       "today": "今日完成",
       "empty": "今天还没有胶囊记录。第一颗，从 5 分钟开始也行。",
       "stat": "今日 {n} 颗 · 共 {m} 分钟",
+      "stampCount": "累计盖章 {n} 枚",
       "copy": "复制打卡文案",
       "copied": "打卡文案已复制",
       "nothing": "今天还没有记录可复制。",
@@ -379,7 +395,9 @@ window.I18N = {
       "examplePh": "一个能对上号的具体例子…",
       "counterLabel": "边界反例",
       "counterPh": "什么情况下它不成立？给一个反例…",
-      "templateLabel": "选择波普配色",
+      "templateLabel": "选择重彩配色",
+      "sealLabel": "落款闲章",
+      "sealAria": "选择落款闲章",
       "previewLabel": "实时预览",
       "export": "导出高清 PNG",
       "copy": "复制 Markdown",
@@ -394,10 +412,10 @@ window.I18N = {
       "cardEmpty": "在这里写下…",
       "index": "NO. 001",
       "templates": {
-        "cobalt": "电子钴蓝",
-        "lemon": "酸性柠檬黄",
-        "coral": "珊瑚朱红",
-        "mint": "薄荷青"
+        "cobalt": "石青",
+        "lemon": "泥金",
+        "coral": "朱砂",
+        "mint": "石绿"
       }
     },
     "poster": {
@@ -407,7 +425,6 @@ window.I18N = {
       "presTitle": "个人 AI 协作处方",
       "date": "报告日期",
       "seal": "观澜集",
-      "sealSub": "GUANLANJI.CN",
       "line": "观水有术，必观其澜 · WATCH WATER, READ WAVES",
       "axisX": "独立主导度 →",
       "axisY": "工具杠杆率 →",
@@ -434,6 +451,39 @@ window.I18N = {
       "restored": "恢复成功，已重新载入你的数据",
       "invalid": "文件结构不对，未导入任何数据",
       "tooBig": "文件过大，未导入任何数据"
+    },
+    "storage": {
+      "unavailable": "本机存储不可用或已写满：这一次的记录不会保存下来，可以改用「导出备份 JSON」手动带走。"
+    },
+    "toolbox": {
+      "kicker": "PUBLIC TOOLBOX · 公共工具矩阵",
+      "title": "公共工具矩阵",
+      "desc": "四个实验室之外，还有一组已经正式上线的在线工具与开源仓库：全部免费、无需注册，点开即用。",
+      "note": "以上链接均为本站作者自有并已上线的服务；本页不加载任何第三方脚本、字体或样式。",
+      "badgeOnline": "ONLINE · 自动更新",
+      "badgeLocal": "LOCAL · 开源下载",
+      "cta": "直达",
+      "newTab": "（在新标签页打开）",
+      "ai": {
+        "title": "AI Pulse · AI 要闻脉冲",
+        "desc": "每天自动聚合 AI 要闻，压缩成一屏脉冲速览，先看值得读的，再决定深挖哪一条。"
+      },
+      "intern": {
+        "title": "Intern Radar · 实习与校招雷达",
+        "desc": "实习与校招信息雷达，把投递窗口排成时间线，不再因为刷到太晚而错过截止日期。"
+      },
+      "contest": {
+        "title": "Contest Radar · CS 竞赛与四年路线图",
+        "desc": "把大学四年的 CS 竞赛节奏排成一张路线图：每个学期该打哪一类比赛，一眼看清。"
+      },
+      "judge": {
+        "title": "OJ Local Judge · 本地 C++ 刷题评测台",
+        "desc": "开源的本地评测台：克隆到自己的电脑就能跑测试点，不依赖在线评测机，断网也能刷题。"
+      },
+      "more": {
+        "title": "更多开源工具 · GitHub",
+        "desc": "上面这些工具的源码，以及更多正在做的小工具，都在同一个 GitHub 主页里。"
+      }
     },
     "guide": {
       "open": "说明与反馈",
@@ -469,16 +519,26 @@ window.I18N = {
       "name": "观澜集",
       "sub": "Guanlan Pop Lab"
     },
+    "seal": {
+      "mingbian": "CLEAR",
+      "liyan": "STANCE",
+      "dingxin": "FOCUSED",
+      "guanlan": "GUANLAN",
+      "qiuzheng": "VERIFY",
+      "zixing": "REFLECT",
+      "none": "No seal"
+    },
     "nav": {
       "aria": "Main navigation",
       "labs": "Labs",
       "debate": "Debate",
       "capsule": "Focus Capsule",
       "forge": "Zine Forge",
+      "toolbox": "Toolbox",
       "langAria": "Switch language",
       "themeAria": "Switch theme",
-      "themeSun": "Sun Pop",
-      "themeNight": "Night Pop",
+      "themeSun": "Mineral Day",
+      "themeNight": "Ink Night",
       "soundAria": "Turn the pop click sound on or off",
       "soundOn": "Pop click sound: on",
       "soundOff": "Pop click sound: off",
@@ -502,10 +562,12 @@ window.I18N = {
       "sticker1": "AI Cognition Check",
       "sticker2": "Debate Arena",
       "sticker3": "Focus Capsule",
-      "badgesAria": "Pop sticker badges",
-      "badge1Aria": "Pop the sticker for a new color and word",
-      "badge2Aria": "Pop the issue sticker for a new color",
-      "burstWords": ["POP!", "ZAP!", "WOW!", "BAM!"],
+      "sticker4": "Zine Forge",
+      "badgesAria": "Cinnabar seal and volume stamp",
+      "badge1Aria": "Press the seal for a new color and inscription",
+      "badge2Aria": "Press the volume stamp for a new color",
+      "issueLabel": "VOL",
+      "burstWords": ["观澜", "观水", "知澜", "见微"],
       "statusTitle": "Anti-Anxiety Pop Status",
       "statusHint": "Tap to cycle today's status",
       "statusCycle": "Cycle today's status",
@@ -540,7 +602,7 @@ window.I18N = {
       "back": "Previous",
       "retake": "Take it again",
       "quizTag": "Scenario",
-      "answerHint": "Pick what you actually do, not what you wish you did.",
+      "answerHint": "Pick what you actually do, not what you wish you did. On a keyboard, press 1–4 to answer and ← to go back.",
       "resultKicker": "Your pop archetype",
       "scoreInd": "Independence",
       "scoreLev": "Tool Leverage",
@@ -550,6 +612,9 @@ window.I18N = {
       "shareLink": "Copy share link",
       "shareCopied": "Share link copied — send it to a friend",
       "shareFail": "Copy failed — copy the address bar link by hand",
+      "historyTitle": "Diagnosis log",
+      "historyCount": "{n} saved",
+      "historyNote": "Pick an entry to revisit the quadrant scores and prescription from that day. Entries stay in this browser, up to the latest 20.",
       "questions": [
         {
           "prompt": "Stuck on a problem — what's your first move?",
@@ -818,6 +883,7 @@ window.I18N = {
       "today": "Completed today",
       "empty": "No capsules today yet. The first one can be just 5 minutes.",
       "stat": "{n} capsules · {m} min today",
+      "stampCount": "{n} seals stamped so far",
       "copy": "Copy check-in text",
       "copied": "Check-in text copied",
       "nothing": "No check-ins to copy yet today.",
@@ -840,7 +906,9 @@ window.I18N = {
       "examplePh": "A concrete case that fits…",
       "counterLabel": "Boundary counterexample",
       "counterPh": "When does it fail? Give a counterexample…",
-      "templateLabel": "Choose a pop palette",
+      "templateLabel": "Choose a mineral palette",
+      "sealLabel": "Signature seal",
+      "sealAria": "Choose a signature seal",
       "previewLabel": "Live preview",
       "export": "Export HD PNG",
       "copy": "Copy Markdown",
@@ -855,10 +923,10 @@ window.I18N = {
       "cardEmpty": "Write it here…",
       "index": "NO. 001",
       "templates": {
-        "cobalt": "Electric Cobalt",
-        "lemon": "Acid Lemon",
-        "coral": "Coral Red",
-        "mint": "Mint Cyan"
+        "cobalt": "Azurite Blue",
+        "lemon": "Gilded Ochre",
+        "coral": "Cinnabar",
+        "mint": "Malachite"
       }
     },
     "poster": {
@@ -868,7 +936,6 @@ window.I18N = {
       "presTitle": "Personal AI collaboration prescription",
       "date": "Report date",
       "seal": "观澜集",
-      "sealSub": "GUANLANJI.CN",
       "line": "WATCH WATER, READ WAVES · 观水有术，必观其澜",
       "axisX": "Independence →",
       "axisY": "Tool Leverage →",
@@ -895,6 +962,39 @@ window.I18N = {
       "restored": "Restore complete — your data is back",
       "invalid": "File structure is invalid — nothing was imported",
       "tooBig": "File is too large — nothing was imported"
+    },
+    "storage": {
+      "unavailable": "Local storage is unavailable or full: this session will not be saved. Use “Export backup JSON” to carry your records by hand."
+    },
+    "toolbox": {
+      "kicker": "PUBLIC TOOLBOX · SHIPPED & OPEN SOURCE",
+      "title": "Public Toolbox",
+      "desc": "Beyond the four labs, here is a set of live online tools and open-source repos: free, no sign-up, one click away.",
+      "note": "Every link below is a live service owned by this site's author; this page loads no third-party script, font, or stylesheet.",
+      "badgeOnline": "ONLINE · AUTO-UPDATED",
+      "badgeLocal": "LOCAL · OPEN SOURCE",
+      "cta": "Open",
+      "newTab": " (opens in a new tab)",
+      "ai": {
+        "title": "AI Pulse · AI news in one pulse",
+        "desc": "Daily AI news aggregated automatically and squeezed into a single pulse, so you read what matters before choosing what to dig into."
+      },
+      "intern": {
+        "title": "Intern Radar · internships & grad roles",
+        "desc": "A radar for internship and graduate postings, with application windows laid out on a timeline so a late scroll never costs you a deadline."
+      },
+      "contest": {
+        "title": "Contest Radar · CS contests & 4-year roadmap",
+        "desc": "Four years of CS competitions mapped onto one roadmap: which kind of contest fits each semester, at a glance."
+      },
+      "judge": {
+        "title": "OJ Local Judge · offline C++ judge",
+        "desc": "An open-source local judge: clone it and run your own test cases offline, no online judge required, works with the network off."
+      },
+      "more": {
+        "title": "More open-source tools · GitHub",
+        "desc": "The source of every tool above, plus more small tools in progress, all on one GitHub profile."
+      }
     },
     "guide": {
       "open": "Guide & Feedback",

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>观澜集 · Guanlan Pop Lab｜反 AI 焦虑的循证思考实验室</title>
   <meta name="description" content="观澜集 Guanlan Pop Lab：面向全球年轻人的波普风交互实验室。AI 认知体检、观点碰撞台、25 分钟专注胶囊与知识卡片工坊，反 AI 焦虑，练习循证思考与独立判断。">
-  <meta name="theme-color" content="#FFF8EC">
+  <meta name="theme-color" content="#F3ECE0">
   <meta name="application-name" content="观澜集 · Guanlan Pop Lab">
   <meta name="apple-mobile-web-app-title" content="观澜集">
   <meta property="og:type" content="website">
@@ -20,7 +20,7 @@
   <meta name="twitter:description" content="A pop-art interactive lab against AI anxiety — evidence over vibes, judgment over autopilot.">
   <link rel="canonical" href="https://guanlanji.cn/">
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23FFE135'/%3E%3Crect x='.5' y='.5' width='15' height='15' fill='none' stroke='%23141414'/%3E%3Cpath d='M2 11c2-3 4-3 6 0s4 3 6 0' fill='none' stroke='%232563EB' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='4' r='2' fill='%23FF4D4F'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23F3ECE0'/%3E%3Crect x='.5' y='.5' width='15' height='15' fill='none' stroke='%2314191D'/%3E%3Cpath d='M2 10c2-3 4-3 6 0s4 3 6 0' fill='none' stroke='%23174E7C' stroke-width='2' stroke-linecap='round'/%3E%3Crect x='10.4' y='1.8' width='3.6' height='3.6' fill='%23C63B27'/%3E%3Crect x='2' y='13' width='12' height='1.2' fill='%23D49623'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/style.css">
   <script>
@@ -53,6 +53,7 @@
         <a href="#debate" data-i18n="nav.debate">观点碰撞</a>
         <a href="#capsule" data-i18n="nav.capsule">专注胶囊</a>
         <a href="#forge" data-i18n="nav.forge">卡片工坊</a>
+        <a href="#toolbox" data-i18n="nav.toolbox">工具矩阵</a>
       </nav>
 
       <div class="head-tools">
@@ -62,7 +63,7 @@
         </div>
         <button type="button" id="themeToggle" class="theme-btn" aria-pressed="false" aria-label="切换主题" data-i18n-aria="nav.themeAria" data-sfx="swap">
           <span class="theme-btn__dot" aria-hidden="true"></span>
-          <span id="themeLabel">日光波普</span>
+          <span id="themeLabel">青绿重彩</span>
         </button>
         <button type="button" id="soundToggle" class="icon-btn" aria-pressed="false" aria-label="开启或关闭波普点击音" data-i18n-aria="nav.soundAria" data-sfx="click">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -95,12 +96,12 @@
               <span class="hero__line hero__line--pop" data-i18n="hero.title2">必观其澜</span>
             </h1>
             <div class="hero__badges" role="group" aria-label="波普贴纸徽章" data-i18n-aria="hero.badgesAria">
-              <button type="button" id="badgeBurst" class="pop-badge pop-badge--burst is-coral" data-sfx="pop" aria-label="弹一下波普贴纸" data-i18n-aria="hero.badge1Aria">
-                <span id="badgeBurstTxt">POP!</span>
+              <button type="button" id="badgeBurst" class="pop-badge pop-badge--burst is-zhusha" data-sfx="pop" aria-label="钤一下朱砂方印" data-i18n-aria="hero.badge1Aria">
+                <span id="badgeBurstTxt">观澜</span>
               </button>
-              <button type="button" id="badgeIssue" class="pop-badge pop-badge--roundel is-lemon" data-sfx="pop" aria-label="弹一下期号贴纸" data-i18n-aria="hero.badge2Aria">
-                <span class="pop-badge__small">ISSUE</span>
-                <strong class="pop-badge__num">#01</strong>
+              <button type="button" id="badgeIssue" class="pop-badge pop-badge--roundel is-ink" data-sfx="pop" aria-label="钤一下卷次墨章" data-i18n-aria="hero.badge2Aria">
+                <span class="pop-badge__small" data-i18n="hero.issueLabel">卷次</span>
+                <strong class="pop-badge__num">01</strong>
               </button>
             </div>
           </div>
@@ -108,19 +109,24 @@
           <p class="hero__sub" data-i18n="hero.sub"></p>
 
           <div class="hero__stickers">
-            <a class="sticker sticker--cobalt" href="#calibration">
+            <a class="sticker sticker--shiqing" href="#calibration">
               <span class="sticker__num" aria-hidden="true">01</span>
               <span data-i18n="hero.sticker1">AI 认知体检</span>
               <span class="sticker__arrow" aria-hidden="true">↓</span>
             </a>
-            <a class="sticker sticker--lemon" href="#debate">
+            <a class="sticker sticker--nijin" href="#debate">
               <span class="sticker__num" aria-hidden="true">02</span>
               <span data-i18n="hero.sticker2">观点碰撞台</span>
               <span class="sticker__arrow" aria-hidden="true">↓</span>
             </a>
-            <a class="sticker sticker--coral" href="#capsule">
+            <a class="sticker sticker--zhusha" href="#capsule">
               <span class="sticker__num" aria-hidden="true">03</span>
               <span data-i18n="hero.sticker3">专注胶囊</span>
+              <span class="sticker__arrow" aria-hidden="true">↓</span>
+            </a>
+            <a class="sticker sticker--shilv" href="#forge">
+              <span class="sticker__num" aria-hidden="true">04</span>
+              <span data-i18n="hero.sticker4">卡片工坊</span>
               <span class="sticker__arrow" aria-hidden="true">↓</span>
             </a>
           </div>
@@ -138,7 +144,7 @@
           <p class="status-card__note" id="statusNote">休息不是奖励，是基础设施。先睡 20 分钟，再谈效率。</p>
           <p class="status-card__hint" data-i18n="hero.statusHint">点一下，切换今日状态</p>
           <div class="status-card__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-          <span class="status-card__tag" aria-hidden="true">POP CHECK</span>
+          <span class="status-card__tag" aria-hidden="true">GUANLAN CHECK</span>
         </aside>
       </div>
     </section>
@@ -207,6 +213,7 @@
               <p class="chart-cap" data-i18n="calibration.chartCaption">二维象限 · 本机实时计算</p>
             </div>
             <div class="result__body">
+              <span id="rxSeal" class="seal-mark seal-mark--baiwen result__seal" hidden aria-hidden="true"><span class="seal-mark__txt" data-i18n="seal.mingbian">明辨</span></span>
               <p class="eyebrow" data-i18n="calibration.resultKicker">你的波普原型</p>
               <h3 id="personaName" class="result__name"></h3>
               <p id="personaTag" class="result__tag"></p>
@@ -229,6 +236,14 @@
                 <button id="exportPosterBtn" class="btn btn--primary" type="button" data-i18n="calibration.exportPoster">生成波普处方海报</button>
                 <button id="shareLinkBtn" class="btn btn--dark" type="button" data-i18n="calibration.shareLink">复制分享链接</button>
                 <button id="retakeBtn" class="btn btn--ghost" type="button" data-i18n="calibration.retake">再测一次</button>
+              </div>
+              <div id="historyBlock" class="history" hidden>
+                <div class="history__head">
+                  <h4 class="history__title" data-i18n="calibration.historyTitle">诊断回看</h4>
+                  <span id="historyCount" class="history__count"></span>
+                </div>
+                <ul id="historyList" class="history__list"></ul>
+                <p class="micro history__note" data-i18n="calibration.historyNote">点一条记录即可回看当时的象限得分与处方；记录只保存在本机浏览器，最多保留最近 20 条。</p>
               </div>
             </div>
           </div>
@@ -305,6 +320,10 @@
             <h3 data-i18n="capsule.today">今日完成</h3>
             <span id="doneStat" class="done-stat"></span>
           </div>
+          <div id="doneStamp" class="done-stamp" hidden>
+            <span id="doneSeal" class="seal-mark seal-mark--baiwen" aria-hidden="true"><span class="seal-mark__txt" data-i18n="seal.dingxin">定心</span></span>
+            <p id="stampCount" class="stamp-count"></p>
+          </div>
           <ul id="doneList" class="done-list"></ul>
           <p id="doneEmpty" class="empty" data-i18n="capsule.empty">今天还没有胶囊记录。第一颗，从 5 分钟开始也行。</p>
           <button id="copyCheckinBtn" class="btn btn--ghost" type="button" data-i18n="capsule.copy">复制打卡文案</button>
@@ -338,11 +357,19 @@
             <textarea id="forgeCounter" class="field field--area" rows="3" maxlength="140" data-i18n-ph="forge.counterPh"></textarea>
 
             <p class="field-label" data-i18n="forge.templateLabel">选择波普配色</p>
-            <div id="forgeTemplates" class="chips template-chips" role="group" aria-label="选择波普配色">
-              <button type="button" class="tpl-btn tpl-btn--cobalt" data-tpl="cobalt" aria-pressed="true"><i aria-hidden="true"></i><span data-i18n="forge.templates.cobalt">电子钴蓝</span></button>
-              <button type="button" class="tpl-btn tpl-btn--lemon" data-tpl="lemon" aria-pressed="false"><i aria-hidden="true"></i><span data-i18n="forge.templates.lemon">酸性柠檬黄</span></button>
-              <button type="button" class="tpl-btn tpl-btn--coral" data-tpl="coral" aria-pressed="false"><i aria-hidden="true"></i><span data-i18n="forge.templates.coral">珊瑚朱红</span></button>
-              <button type="button" class="tpl-btn tpl-btn--mint" data-tpl="mint" aria-pressed="false"><i aria-hidden="true"></i><span data-i18n="forge.templates.mint">薄荷青</span></button>
+            <div id="forgeTemplates" class="chips template-chips" role="group" aria-label="选择重彩配色">
+              <button type="button" class="tpl-btn tpl-btn--shiqing" data-tpl="cobalt" aria-pressed="true"><i aria-hidden="true"></i><span data-i18n="forge.templates.cobalt">电子钴蓝</span></button>
+              <button type="button" class="tpl-btn tpl-btn--nijin" data-tpl="lemon" aria-pressed="false"><i aria-hidden="true"></i><span data-i18n="forge.templates.lemon">酸性柠檬黄</span></button>
+              <button type="button" class="tpl-btn tpl-btn--zhusha" data-tpl="coral" aria-pressed="false"><i aria-hidden="true"></i><span data-i18n="forge.templates.coral">珊瑚朱红</span></button>
+              <button type="button" class="tpl-btn tpl-btn--shilv" data-tpl="mint" aria-pressed="false"><i aria-hidden="true"></i><span data-i18n="forge.templates.mint">薄荷青</span></button>
+            </div>
+
+            <p class="field-label forge-seal-label" data-i18n="forge.sealLabel">落款闲章</p>
+            <div id="forgeSeals" class="chips seal-chips" role="group" aria-label="选择落款闲章" data-i18n-aria="forge.sealAria">
+              <button type="button" class="chip seal-chip" data-seal="guanlan" aria-pressed="true"><span data-i18n="seal.guanlan">观澜</span></button>
+              <button type="button" class="chip seal-chip" data-seal="qiuzheng" aria-pressed="false"><span data-i18n="seal.qiuzheng">求证</span></button>
+              <button type="button" class="chip seal-chip" data-seal="zixing" aria-pressed="false"><span data-i18n="seal.zixing">自省</span></button>
+              <button type="button" class="chip seal-chip" data-seal="none" aria-pressed="false"><span data-i18n="seal.none">无印</span></button>
             </div>
 
             <div class="forge-actions">
@@ -364,7 +391,7 @@
                 <h4 data-i18n="forge.cardIntuition">大白话直觉</h4>
                 <p id="forgePreviewIntuition">在这里写下…</p>
               </div>
-              <div class="zine__block">
+              <div class="zine__block zine__block--mid">
                 <h4 data-i18n="forge.cardExample">正例</h4>
                 <p id="forgePreviewExample">在这里写下…</p>
               </div>
@@ -375,10 +402,113 @@
               <div class="zine__foot">
                 <span>guanlanji.cn</span>
                 <span id="forgeDate"></span>
+                <span id="forgeSeal" class="seal-mark seal-mark--zhuwen zine__seal" aria-hidden="true"><span class="seal-mark__txt">观澜</span></span>
               </div>
             </article>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section section--toolbox" id="toolbox">
+      <div class="container">
+        <header class="sec-head">
+          <div class="sec-head__meta">
+            <span class="sec-index" aria-hidden="true">05</span>
+            <span class="eyebrow" data-i18n="toolbox.kicker">PUBLIC TOOLBOX · 公共工具矩阵</span>
+          </div>
+          <h2 class="sec-title" data-i18n="toolbox.title">公共工具矩阵</h2>
+          <p class="sec-desc" data-i18n="toolbox.desc">四个实验室之外，还有一组已经正式上线的在线工具与开源仓库：全部免费、无需注册，点开即用。</p>
+        </header>
+
+        <ul class="toolbox-grid">
+          <li class="tool-card tool-card--shiqing">
+            <a class="tool-card__link" href="https://2687386380-afk.github.io/ai-pulse/" target="_blank" rel="noopener noreferrer">
+              <span class="tool-card__top">
+                <span class="tool-card__num" aria-hidden="true">01</span>
+                <span class="tool-card__badge tool-card__badge--online" data-i18n="toolbox.badgeOnline">ONLINE · 自动更新</span>
+              </span>
+              <strong class="tool-card__title" data-i18n="toolbox.ai.title">AI Pulse · AI 要闻脉冲</strong>
+              <span class="tool-card__desc" data-i18n="toolbox.ai.desc">每天自动聚合 AI 要闻，压缩成一屏脉冲速览，先看值得读的，再决定深挖哪一条。</span>
+              <span class="tool-card__foot">
+                <span class="tool-card__host">2687386380-afk.github.io/ai-pulse</span>
+                <span class="tool-card__cta" data-i18n="toolbox.cta">直达</span>
+                <span class="tool-card__arrow" aria-hidden="true">↗</span>
+                <span class="sr-only" data-i18n="toolbox.newTab">（在新标签页打开）</span>
+              </span>
+            </a>
+          </li>
+
+          <li class="tool-card tool-card--shilv">
+            <a class="tool-card__link" href="https://2687386380-afk.github.io/intern-radar/" target="_blank" rel="noopener noreferrer">
+              <span class="tool-card__top">
+                <span class="tool-card__num" aria-hidden="true">02</span>
+                <span class="tool-card__badge tool-card__badge--online" data-i18n="toolbox.badgeOnline">ONLINE · 自动更新</span>
+              </span>
+              <strong class="tool-card__title" data-i18n="toolbox.intern.title">Intern Radar · 实习与校招雷达</strong>
+              <span class="tool-card__desc" data-i18n="toolbox.intern.desc">实习与校招信息雷达，把投递窗口排成时间线，不再因为刷到太晚而错过截止日期。</span>
+              <span class="tool-card__foot">
+                <span class="tool-card__host">2687386380-afk.github.io/intern-radar</span>
+                <span class="tool-card__cta" data-i18n="toolbox.cta">直达</span>
+                <span class="tool-card__arrow" aria-hidden="true">↗</span>
+                <span class="sr-only" data-i18n="toolbox.newTab">（在新标签页打开）</span>
+              </span>
+            </a>
+          </li>
+
+          <li class="tool-card tool-card--nijin">
+            <a class="tool-card__link" href="https://2687386380-afk.github.io/contest-radar/" target="_blank" rel="noopener noreferrer">
+              <span class="tool-card__top">
+                <span class="tool-card__num" aria-hidden="true">03</span>
+                <span class="tool-card__badge tool-card__badge--online" data-i18n="toolbox.badgeOnline">ONLINE · 自动更新</span>
+              </span>
+              <strong class="tool-card__title" data-i18n="toolbox.contest.title">Contest Radar · CS 竞赛与四年路线图</strong>
+              <span class="tool-card__desc" data-i18n="toolbox.contest.desc">把大学四年的 CS 竞赛节奏排成一张路线图：每个学期该打哪一类比赛，一眼看清。</span>
+              <span class="tool-card__foot">
+                <span class="tool-card__host">2687386380-afk.github.io/contest-radar</span>
+                <span class="tool-card__cta" data-i18n="toolbox.cta">直达</span>
+                <span class="tool-card__arrow" aria-hidden="true">↗</span>
+                <span class="sr-only" data-i18n="toolbox.newTab">（在新标签页打开）</span>
+              </span>
+            </a>
+          </li>
+
+          <li class="tool-card tool-card--zhusha">
+            <a class="tool-card__link" href="https://github.com/2687386380-afk/oj-local-judge" target="_blank" rel="noopener noreferrer">
+              <span class="tool-card__top">
+                <span class="tool-card__num" aria-hidden="true">04</span>
+                <span class="tool-card__badge tool-card__badge--local" data-i18n="toolbox.badgeLocal">LOCAL · 开源下载</span>
+              </span>
+              <strong class="tool-card__title" data-i18n="toolbox.judge.title">OJ Local Judge · 本地 C++ 刷题评测台</strong>
+              <span class="tool-card__desc" data-i18n="toolbox.judge.desc">开源的本地评测台：克隆到自己的电脑就能跑测试点，不依赖在线评测机，断网也能刷题。</span>
+              <span class="tool-card__foot">
+                <span class="tool-card__host">github.com/2687386380-afk/oj-local-judge</span>
+                <span class="tool-card__cta" data-i18n="toolbox.cta">直达</span>
+                <span class="tool-card__arrow" aria-hidden="true">↗</span>
+                <span class="sr-only" data-i18n="toolbox.newTab">（在新标签页打开）</span>
+              </span>
+            </a>
+          </li>
+
+          <li class="tool-card tool-card--zikuang">
+            <a class="tool-card__link" href="https://github.com/2687386380-afk?tab=repositories" target="_blank" rel="noopener noreferrer">
+              <span class="tool-card__top">
+                <span class="tool-card__num" aria-hidden="true">05</span>
+                <span class="tool-card__badge tool-card__badge--online" data-i18n="toolbox.badgeOnline">ONLINE · 自动更新</span>
+              </span>
+              <strong class="tool-card__title" data-i18n="toolbox.more.title">更多开源工具 · GitHub</strong>
+              <span class="tool-card__desc" data-i18n="toolbox.more.desc">上面这些工具的源码，以及更多正在做的小工具，都在同一个 GitHub 主页里。</span>
+              <span class="tool-card__foot">
+                <span class="tool-card__host">github.com/2687386380-afk</span>
+                <span class="tool-card__cta" data-i18n="toolbox.cta">直达</span>
+                <span class="tool-card__arrow" aria-hidden="true">↗</span>
+                <span class="sr-only" data-i18n="toolbox.newTab">（在新标签页打开）</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+
+        <p class="micro toolbox-note" data-i18n="toolbox.note">以上链接均为本站作者自有并已上线的服务；本页不加载任何第三方脚本、字体或样式。</p>
       </div>
     </section>
   </main>
@@ -410,6 +540,7 @@
         </div>
         <p class="micro foot-backup__hint" data-i18n="backup.hint">备份文件只保存在你的设备上，不会上传；导入前会严格校验结构，脏数据不会写入本机。</p>
         <p id="backupStatus" class="foot-backup__status" role="status" aria-live="polite"></p>
+        <p id="storageNote" class="foot-backup__status storage-note" role="status" aria-live="polite" hidden data-i18n="storage.unavailable"></p>
       </section>
       <p class="foot-note" data-i18n="footer.note"></p>
       <div class="foot-meta">
@@ -427,7 +558,7 @@
       <p class="sticker-pop__min"><strong id="stickerMinutes"></strong></p>
       <p class="sticker-pop__body" data-i18n="capsule.stickerBody">你刚刚证明了：开始比想象中便宜。</p>
       <button id="stickerClose" class="btn btn--dark" type="button" data-i18n="capsule.close">收下贴纸</button>
-      <span class="sticker-pop__seal" aria-hidden="true">观澜<br>POP</span>
+      <span class="sticker-pop__seal" aria-hidden="true">观澜<br>集印</span>
     </div>
   </dialog>
 
