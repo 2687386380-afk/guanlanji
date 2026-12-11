@@ -124,7 +124,7 @@ C:\msys64\ucrt64\bin\python.exe -m http.server 8080
 C:\msys64\ucrt64\bin\python.exe -m unittest discover -s tests -v
 ```
 
-测试只依赖 Python 标准库，共 29 项，覆盖：
+测试只依赖 Python 标准库，共 30 项，覆盖：
 
 **静态契约（18 项）**
 
@@ -167,6 +167,10 @@ C:\msys64\ucrt64\bin\python.exe -m unittest discover -s tests -v
 
 29. 无头浏览器实测：零 JS 报错、畸形 hash 不渲染卡片、脏存储降级、375px 零横向溢出、四大实验室落印与 Canvas 印章像素校验
 
+**llms.txt 契约（1 项）**
+
+30. `llms.txt` 符合 llmstxt.org 结构（H1 + blockquote + H2 链接列表）、`<link rel="alternate">` 声明存在、本地 HTTP 返回 200
+
 第 29 项会在本机没有 Chromium 内核浏览器（Chrome / Edge）时自动跳过。
 
 ---
@@ -189,7 +193,8 @@ guanlanji-pop/
 │   ├── poster.js         # Canvas 海报/知识卡导出引擎（1080×1440 / 1080×1350）
 │   └── app.js            # 全部交互、localStorage、备份恢复、XSS 防护
 ├── tests/
-│   └── test_site.py      # 标准库自动化测试（29 项）
+│   └── test_site.py      # 标准库自动化测试（30 项）
+├── llms.txt              # llmstxt.org 站点说明与实验室索引
 ├── CNAME                 # guanlanji.cn
 └── README.md
 ```

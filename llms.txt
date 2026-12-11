@@ -1,0 +1,32 @@
+# 观澜集 · Guanlan Pop Lab
+
+> 面向大学生的纯静态、零后端 AI 认知与交互实验空间：四个打开即用的浏览器端实验室，全部计算在本机完成，个人记录只写入浏览器 localStorage。
+
+观澜集（guanlanji.cn）是单页静态站点，技术栈为原生 HTML5 + CSS3 + Vanilla ES6 + Canvas / SVG，零构建、零 npm、零外部 CDN、零字体请求、零追踪。需求定义与验收由 Zhuoyi Xie 主导，工程实现由多 Agent 协作构建（Built with AI Agents）。
+
+全站中英双语，界面、题库、议题、海报与导出内容跟随语言切换；主题为「青绿重彩 Mineral Day」与「玄墨泼彩 Ink Night」。投票、笔记、体检结果与历史、专注记录、卡片模板只保存在本机 localStorage，可在页脚导出 JSON 备份或从通过校验的备份恢复，清空站点数据即全部重置。
+
+站内议题与体检题目是思维训练材料，不是学术结论或职业建议；引用论文或研究时请回到原始来源核对。
+
+## 交互实验室
+
+- [LAB 01 · AI 认知体检仪与 URL Hash 分享](https://guanlanji.cn/#calibration): 6 道情景题算出「独立主导度」与「工具杠杆率」两个维度，绘制 SVG 四象限并给出四种原型各 3 条 AI 协作处方。诊断可导出 1080×1440 Canvas 海报，或编码进 URL Hash（形如 `#quiz=pilot&x=78&y=82&lang=en`）分享，打开链接即可还原卡片，零后端；结果页可回看任意一次历史诊断。数字键 1–4 作答，← 返回上一题。处方卡落白文印「明辨」。
+- [LAB 02 · 观点碰撞台](https://guanlanji.cn/#debate): 6 组双语争议议题，覆盖学习、编程、科研、审美、注意力、职业规划；每组给出正方依据、反方边界反例以及成立与失效条件。支持分类筛选与关键词搜索，投票比例条实时更新并持久化，本地批注可一键导出 Markdown。投出立场或存下批注后落朱文印「立言」。
+- [LAB 03 · 25 分钟专注胶囊](https://guanlanji.cn/#capsule): 写下「现在只做这一件最小的事」，可选 25 / 15 / 5 分钟；翻页式倒计时加进度条，支持暂停、继续与重置。完成后写入「今日完成」列表并落白文印「定心」，累计盖章数，可一键复制打卡文案。
+- [LAB 04 · 知识卡工坊与金石落印](https://guanlanji.cn/#forge): 概念、大白话直觉、正例、边界反例四段输入，4 套矿物重彩配色实时预览，导出 1080×1350 PNG 或复制 Markdown。落款闲章（观澜 / 求证 / 自省 / 无印）同步渲染到预览卡与导出海报右下角；所有渲染在本地完成，不上传任何输入。
+
+## 公共工具矩阵
+
+- [AI Pulse · AI 要闻脉冲](https://2687386380-afk.github.io/ai-pulse/): 每日 AI 要闻自动聚合成一屏脉冲速览。
+- [Intern Radar · 实习与校招雷达](https://2687386380-afk.github.io/intern-radar/): 实习与校招投递窗口排成时间线。
+- [Contest Radar · CS 竞赛与四年路线图](https://2687386380-afk.github.io/contest-radar/): 大学四年 CS 竞赛节奏路线图。
+- [OJ Local Judge · 本地 C++ 刷题评测台](https://github.com/2687386380-afk/oj-local-judge): 开源本地评测台，克隆即可离线刷题。
+
+## 站点文档
+
+- [README](https://guanlanji.cn/README.md): 功能总览、工程约束、测试命令、目录结构与 GitHub Pages 部署步骤。
+
+## 反馈与协作
+
+- [GitHub Issues](https://github.com/2687386380-afk/guanlanji/issues): 提需求、报问题、聊设计。
+- [2687386380@qq.com](mailto:2687386380@qq.com): 邮件反馈，站内「说明与反馈」弹窗可一键复制邮箱。

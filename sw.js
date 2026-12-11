@@ -13,7 +13,9 @@ var ASSETS = [
   './js/poster.js',
   './js/app.js',
   './assets/icon.svg',
-  './assets/icon-maskable.svg'
+  './assets/icon-maskable.svg',
+  './llms.txt',
+  './README.md'
 ];
 
 self.addEventListener('install', function (event) {
